@@ -42,12 +42,36 @@
   </nav>
 
   <!-- TOC toggle -->
+  {{ $hasToc := false }}
+  {{ $isDateList := and (not .IsPage) .Data.Pages }}
   {{ if .TableOfContents | findRE "<li>" }}
+    {{ $hasToc = true }}
+  {{ else if $isDateList }}
+    {{ $hasToc = true }}
+  {{ end }}
+
+  {{ if $hasToc }}
     <button id="toc-toggle" class="floating-toggle" aria-label="Table of contents" aria-expanded="false"></button>
     <nav id="toc-panel" class="floating-panel" aria-label="Table of contents">
-      {{ .TableOfContents }}
+      {{ if .TableOfContents | findRE "<li>" }}
+        {{ .TableOfContents }}
+      {{ else }}
+        <ul>
+          {{ range .Data.Pages.GroupByDate "2006" }}
+          {{ $year := .Key }}
+          <li>
+            <a href="#{{ $year }}">{{ $year }}</a>
+            <ul>
+              {{ range .Pages.GroupByDate "January" }}
+              <li><a href="#{{ $year }}-{{ .Key }}">{{ .Key }}</a></li>
+              {{ end }}
+            </ul>
+          </li>
+          {{ end }}
+        </ul>
+      {{ end }}
     </nav>
-    {{ end }}
+  {{ end }}
 
     <script>
       (function () {
@@ -79,6 +103,91 @@
             }
           });
         });
+
+        // ESC key to close open panels
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            document.querySelectorAll('.floating-panel.open').forEach(function (panel) {
+              var toggleId = panel.id.replace('-panel', '-toggle');
+              var btn = document.getElementById(toggleId);
+              panel.classList.remove('open');
+              if (btn) btn.setAttribute('aria-expanded', 'false');
+            });
+          }
+        });
+
+        var lastScrollY = window.scrollY;
+        var toggles = document.querySelectorAll('.floating-toggle');
+        window.addEventListener('scroll', function () {
+          var currentScrollY = window.scrollY;
+          var hasOpenPanel = document.querySelector('.floating-panel.open');
+          if (hasOpenPanel) {
+            lastScrollY = currentScrollY;
+            return;
+          }
+          if (currentScrollY <= 20) {
+            toggles.forEach(function (btn) { btn.classList.remove('floating-hidden'); });
+          } else if (currentScrollY > lastScrollY && currentScrollY > 60) {
+            toggles.forEach(function (btn) { btn.classList.add('floating-hidden'); });
+          } else if (currentScrollY < lastScrollY) {
+            toggles.forEach(function (btn) { btn.classList.remove('floating-hidden'); });
+          }
+          lastScrollY = currentScrollY;
+        }, { passive: true });
+
+        // TOC Scrollspy
+        var tocPanel = document.getElementById('toc-panel');
+        if (tocPanel) {
+          var tocLinks = tocPanel.querySelectorAll('a[href^="#"]');
+          var headingMap = [];
+          tocLinks.forEach(function (link) {
+            var href = link.getAttribute('href');
+            if (href && href.length > 1) {
+              var rawId = href.slice(1);
+              var id = decodeURIComponent(rawId);
+              var el = document.getElementById(id) || document.getElementById(rawId);
+              if (el) {
+                headingMap.push({ el: el, link: link });
+              }
+            }
+          });
+
+          if (headingMap.length > 0) {
+            var currentActiveLink = null;
+            function updateActiveToc() {
+              var scrollY = window.scrollY;
+              var isBottom = (window.innerHeight + scrollY) >= (document.documentElement.scrollHeight - 60);
+              var activeIndex = -1;
+
+              if (isBottom) {
+                activeIndex = headingMap.length - 1;
+              } else {
+                for (var i = 0; i < headingMap.length; i++) {
+                  var top = headingMap[i].el.getBoundingClientRect().top;
+                  if (top <= 120) {
+                    activeIndex = i;
+                  } else {
+                    break;
+                  }
+                }
+              }
+
+              var newActiveLink = activeIndex >= 0 ? headingMap[activeIndex].link : null;
+              if (newActiveLink !== currentActiveLink) {
+                if (currentActiveLink) {
+                  currentActiveLink.classList.remove('active');
+                }
+                if (newActiveLink) {
+                  newActiveLink.classList.add('active');
+                }
+                currentActiveLink = newActiveLink;
+              }
+            }
+
+            window.addEventListener('scroll', updateActiveToc, { passive: true });
+            updateActiveToc();
+          }
+        }
       })();
     </script>
 

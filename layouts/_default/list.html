@@ -8,24 +8,20 @@
 
 <section class="by-date">
 {{ range .Data.Pages.GroupByDate "2006" }}
+  {{ $year := .Key }}
+  <h2 id="{{ $year }}">{{ $year }}</h2>
+  {{ range .Pages.GroupByDate "January" }}
+  <h3 id="{{ $year }}-{{ .Key }}">{{ .Key }}</h3>
   <ul>
-  <li class="year">{{ .Key }} ({{ len .Pages }})</li>
-    {{ range .Pages.GroupByDate "January" }}
-    <ul>
-    <li>{{ .Key }} ({{ len .Pages }})</li>
-      {{ range .Pages }}
-      <ul>
-      <li>
-        <span class="date">{{ .Date.Format "Jan 2" }} &middot;</span>
-        <a href="{{ .RelPermalink }}">{{.Title}}</a>
-      </li>
-      </ul>
-      {{ end }}
+    {{ range .Pages }}
+    <li>
+      <span class="date">{{ .Date.Format "Jan 2" }} &middot;</span>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
     </li>
-    </ul>
     {{ end }}
   </ul>
   {{ end }}
+{{ end }}
 </section>
 
 {{ partial "footer.html" . }}
