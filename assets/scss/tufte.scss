@@ -22,6 +22,8 @@ body {
     color: #111;
     max-width: 1400px;
     counter-reset: sidenote-counter;
+    // 긴 URL처럼 끊을 곳이 없는 낱말이 좁은 화면에서 페이지를 가로로 밀어내지 않게 한다.
+    overflow-wrap: break-word;
 }
 
 /* 원본 tufte.css 방식: 각 헤더 레벨 개별 정의 (커플링 최소화) */
