@@ -9,7 +9,7 @@
 "Spline+Sans+Mono:ital,wght@0,400;0,700;1,400;1,700"
 -}}
 {{/* CJK fonts: auto-detect from configured languages */}}
-{{- range site.Languages -}}
+{{- range site.Home.AllTranslations -}}
 {{- if eq .Lang "ko" -}}
 {{- $families = $families | append "Noto+Sans+KR:wght@400;700" "Noto+Serif+KR:wght@400;700" -}}
 {{- else if eq .Lang "ja" -}}
