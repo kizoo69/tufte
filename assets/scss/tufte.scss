@@ -361,6 +361,17 @@ pre.fullwidth>code {
     width: 90%;
 }
 
+/* Mermaid 그림은 코드 블록처럼 본문 폭에 맞춰 여백 노트와 겹치지 않게 한다. */
+pre.mermaid {
+    width: 55%;
+}
+
+@media (max-width: 760px) {
+    pre.mermaid {
+        width: 100%;
+    }
+}
+
 .fullwidth {
     max-width: 90%;
     clear: both;
