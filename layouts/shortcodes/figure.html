@@ -1,43 +1,42 @@
-{{ $alt := .Get "alt" | default "Image" }}
-{{ $type := .Get "type" | default "normal" }}
+{{- /* 문장 중간에 margin figure를 붙여도 빈칸이 생기지 않게 모든 출력 사이의 공백을 잘라 낸다. */ -}}
+{{- $alt := .Get "alt" | default "Image" -}}
+{{- $type := .Get "type" | default "normal" -}}
 {{- $ind := .Get "ind" | default .Site.Params.marginNoteInd -}}
 
-<!-- get a default label just in case -->
+{{- /* get a default label just in case */ -}}
 {{- $label := printf "%#v" (add .Ordinal 1) | printf "%s%s" "marginfig-" | printf "%s" -}}
 {{- if .Get "label" -}}
 {{- $label = .Get "label" -}}
 {{- end -}}
 
-<!-- begin figure tag -->
+{{- /* begin figure tag */ -}}
 {{- if not (eq $type "margin") -}}
-  {{ if eq $type "full" }}<!-- full -->
+  {{- if eq $type "full" -}}
     <figure class="fullwidth">
-  {{ else }}<!-- normal -->
-    <figure {{ with .Get "class" }}class="{{ . }}"{{ end }}>
-  {{ end }}
+  {{- else -}}
+    <figure{{ with .Get "class" }} class="{{ . }}"{{ end }}>
+  {{- end -}}
 {{- end -}}
 
-<!-- begin child elements -->
-{{- if eq $type "full" -}}<!-- child for full -->
-  {{ with .Get "link" }}<a href="{{ . }}">{{ end }}
+{{- /* begin child elements */ -}}
+{{- if eq $type "full" -}}
+  {{- with .Get "link" }}<a href="{{ . }}">{{ end -}}
   <img src="{{ .Get "src" }}" alt="{{ $alt }}">
-  {{ if .Get "link" }}</a>{{ end }}
+  {{- if .Get "link" }}</a>{{ end -}}
   <figcaption>
-{{- else -}}<!--  child for margin or normal (begin) -->
-
-  {{- if or (or (.Get "caption") (.Get "attr")) (eq $type "margin") -}}<!-- begin marginnote -->
+{{- else -}}
+  {{- if or (or (.Get "caption") (.Get "attr")) (eq $type "margin") -}}
     <label for="{{ $label }}" class="margin-toggle marginnote-ind">{{ $ind }}</label>
-    <input type="checkbox" id="{{ $label }}" class="margin-toggle"/>
-    <span class="marginnote">
+    {{- "" -}}<input type="checkbox" id="{{ $label }}" class="margin-toggle"/>
+    {{- "" -}}<span class="marginnote">
   {{- end -}}
 
-  {{- if eq $type "margin" -}}<!-- margin image inside marginnote -->
-    {{ with .Get "link" }}<a href="{{ . }}">{{ end }}
+  {{- if eq $type "margin" -}}
+    {{- with .Get "link" }}<a href="{{ . }}">{{ end -}}
     <img src="{{ .Get "src" }}" alt="{{ $alt }}">
-    {{ if .Get "link" }}</a>{{ end }}
+    {{- if .Get "link" }}</a>{{ end -}}
   {{- end -}}
-
-{{- end -}}<!--  child for margin or normal (end) -->
+{{- end -}}
 
 {{- with .Get "title" -}}
   <strong>{{ (. | markdownify | strings.TrimPrefix "<p>" | strings.TrimSuffix "</p>\n") | safeHTML }}. </strong>
@@ -49,20 +48,20 @@
   {{ (. | markdownify | strings.TrimPrefix "<p>" | strings.TrimSuffix "</p>\n") | safeHTML }}.
 {{- end -}}
 
-<!-- end child elements -->
-{{ if eq $type "full" }}<!-- end full -->
+{{- /* end child elements */ -}}
+{{- if eq $type "full" -}}
   </figcaption>
-{{ else }}<!--  end margin or normal -->
-  {{- if or (or (.Get "caption") (.Get "attr")) (eq $type "margin") -}}</span>{{- end -}}<!-- end marginnote -->
-{{ end }}
+{{- else -}}
+  {{- if or (or (.Get "caption") (.Get "attr")) (eq $type "margin") -}}</span>{{- end -}}
+{{- end -}}
 
-{{ if (eq $type "normal") }}
-  {{ with .Get "link" }}<a href="{{ . }}">{{ end }}
+{{- if (eq $type "normal") -}}
+  {{- with .Get "link" }}<a href="{{ . }}">{{ end -}}
   <img src="{{ .Get "src" }}" alt="{{ $alt }}">
-  {{ if .Get "link" }}</a>{{ end }}
-{{ end }}
+  {{- if .Get "link" }}</a>{{ end -}}
+{{- end -}}
 
-<!-- end figure tag -->
-{{ if not (eq $type "margin") }}
+{{- /* end figure tag */ -}}
+{{- if not (eq $type "margin") -}}
 </figure>
-{{ end }}
+{{- end -}}

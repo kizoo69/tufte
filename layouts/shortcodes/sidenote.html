@@ -1,4 +1,5 @@
 {{- $id := printf "sidenote-%d" .Ordinal -}}
 <label for="{{ $id }}" class="margin-toggle sidenote-number"></label>
-<input type="checkbox" id="{{ $id }}" class="margin-toggle" />
-<span class="sidenote" {{ with .Get "lang" }} lang="{{ . }}" {{ end }}>{{ (.Inner | markdownify | replaceRE `</p>\s*<p>` "<br><br>" | replaceRE `^<p>` "" | replaceRE `</p>\s*$` "") | safeHTML }}</span>
+{{- "" -}}<input type="checkbox" id="{{ $id }}" class="margin-toggle" />
+{{- "" -}}<span class="sidenote" {{ with .Get "lang" }} lang="{{ . }}" {{ end }}>{{ (.Inner | markdownify | replaceRE `</p>\s*<p>` "<br><br>" | replaceRE `^<p>` "" | replaceRE `</p>\s*$` "") | safeHTML }}</span>
+{{- /* 문장 중간에 노트를 붙여도 빈칸이 생기지 않게 출력 사이 공백을 잘라 낸다. */ -}}
