@@ -1,4 +1,0 @@
-{{- $tag := .Get "name" | default (.Get 0) -}}
-<{{ $tag }}{{with .Get "class"}} class="{{ . }}"{{end}}{{with .Get "id"}} id="{{ . }}"{{end}}>
-{{ .Inner | $.Page.RenderString (dict "display" "block") }}
-</{{ $tag }}>

@@ -74,8 +74,7 @@ themes/tufte/
 │   │   ├── section.html                      # <section> wrapper
 │   │   ├── sidenote.html                     # Tufte side note (번호 있음)
 │   │   ├── tab.html                          # 탭 패널 (tabs 안에서 사용)
-│   │   ├── tabs.html                         # 탭 컨테이너
-│   │   └── tag.html                          # 인라인 태그 배지
+│   │   └── tabs.html                         # 탭 컨테이너
 │   ├── 404.html
 │   ├── index.html                            # 홈페이지
 │   ├── index.json                            # 검색 인덱스 템플릿

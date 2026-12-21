@@ -196,7 +196,6 @@ See [tufte-features.md](exampleSite/content/posts/tufte-features.md) for example
 - [ ] cite shortcode demo/docs
 - [ ] div shortcode demo/docs
 - [ ] section shortcode demo/docs
-- [ ] tag shortcode demo/docs
 - [ ] youtube shortcode - loikein version not working, needs investigation
 
 ## License
