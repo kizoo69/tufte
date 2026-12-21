@@ -103,6 +103,16 @@ Add to your `config.yaml`:
 theme: 'tufte'
 ```
 
+### Agent skill
+
+The theme ships an [agent skill](skills/tufte-shortcodes/SKILL.md) that teaches Claude Code how to use its shortcodes. From the root of your site:
+
+```shell
+./themes/tufte/install-skills.sh
+```
+
+This links the skill into `.claude/skills/`, so it is updated along with the theme. If the theme is not in `themes/`, pass the site directory as an argument. Where symlinks do not work, use `-c` to copy the skill instead; after updating the theme, remove the copy and run the script again.
+
 ## Configuration
 
 ### Site Parameters
@@ -173,10 +183,22 @@ type: book      # Exclude from home page listing
 
 - `sidenote` - Numbered side notes
 - `marginnote` - Unnumbered margin notes
+- `figure` - Images in the text, in the margin, or at full width
+- `newthought` - Small-caps opening of a paragraph
 - `epigraph` - Opening quotations
 - `blockquote` - Block quotations with attribution
 - `cols` - Multi-column layout (with `lang` option for language-specific content)
-See [tufte-features.md](exampleSite/content/posts/tufte-features.md) for examples.
+- `details` - Collapsible blocks
+- `tabs` - Tabbed panels
+- `tab` - One panel inside `tabs`
+- `cite` - Inline `<cite>`
+- `div` - `<div>` wrapper with `class` and `id`
+- `section` - `<section>` wrapper with `class` and `id`
+
+Parameters, examples and pitfalls are in [skills/tufte-shortcodes/SKILL.md](skills/tufte-shortcodes/SKILL.md).
+See [tufte-features.md](exampleSite/content/posts/tufte-features.md) for a demo page.
+
+After changing a shortcode, run `skills/tufte-shortcodes/check-docs.sh`. It fails when a shortcode or a parameter is missing from the skill or from the list above.
 
 ## TODO
 
@@ -193,9 +215,9 @@ See [tufte-features.md](exampleSite/content/posts/tufte-features.md) for example
 - [ ] MathJax: LaTeX environments require backticks - see [ISSUE-mathjax-backticks.md](ISSUE-mathjax-backticks.md)
 
 ### Shortcode documentation
-- [ ] cite shortcode demo/docs
-- [ ] div shortcode demo/docs
-- [ ] section shortcode demo/docs
+- [ ] cite shortcode demo
+- [ ] div shortcode demo
+- [ ] section shortcode demo
 - [ ] youtube shortcode - loikein version not working, needs investigation
 
 ## License

@@ -88,6 +88,11 @@ themes/tufte/
 │   ├── en.yaml
 │   └── ko.yaml                               # 한국어 번역
 │
+├── skills/
+│   └── tufte-shortcodes/
+│       ├── SKILL.md                          # shortcode 사용법과 주의할 점 (agent skill)
+│       └── check-docs.sh                     # shortcode와 문서가 맞는지 점검
+├── install-skills.sh                         # skills/를 사이트의 .claude/skills에 링크
 └── theme.toml
 ```
 
