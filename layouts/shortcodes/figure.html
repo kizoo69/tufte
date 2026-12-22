@@ -3,6 +3,14 @@
 {{- $type := .Get "type" | default "normal" -}}
 {{- $ind := .Get "ind" | default .Site.Params.marginNoteInd -}}
 
+{{- /* The size reserves room, so lazy loading does not shift the text. Known only for page resources. */ -}}
+{{- $size := "" | safeHTMLAttr -}}
+{{- with .Page.Resources.GetMatch (.Get "src") -}}
+  {{- if and (eq .ResourceType "image") (ne .MediaType.SubType "svg") -}}
+    {{- $size = printf " width=\"%d\" height=\"%d\"" .Width .Height | safeHTMLAttr -}}
+  {{- end -}}
+{{- end -}}
+
 {{- /* get a default label just in case */ -}}
 {{- $label := printf "%#v" (add .Ordinal 1) | printf "%s%s" "marginfig-" | printf "%s" -}}
 {{- if .Get "label" -}}
@@ -21,7 +29,7 @@
 {{- /* begin child elements */ -}}
 {{- if eq $type "full" -}}
   {{- with .Get "link" }}<a href="{{ . }}">{{ end -}}
-  <img src="{{ .Get "src" }}" alt="{{ $alt }}">
+  <img src="{{ .Get "src" }}" alt="{{ $alt }}"{{ $size }} loading="lazy">
   {{- if .Get "link" }}</a>{{ end -}}
   <figcaption>
 {{- else -}}
@@ -33,7 +41,7 @@
 
   {{- if eq $type "margin" -}}
     {{- with .Get "link" }}<a href="{{ . }}">{{ end -}}
-    <img src="{{ .Get "src" }}" alt="{{ $alt }}">
+    <img src="{{ .Get "src" }}" alt="{{ $alt }}"{{ $size }} loading="lazy">
     {{- if .Get "link" }}</a>{{ end -}}
   {{- end -}}
 {{- end -}}
@@ -57,7 +65,7 @@
 
 {{- if (eq $type "normal") -}}
   {{- with .Get "link" }}<a href="{{ . }}">{{ end -}}
-  <img src="{{ .Get "src" }}" alt="{{ $alt }}">
+  <img src="{{ .Get "src" }}" alt="{{ $alt }}"{{ $size }} loading="lazy">
   {{- if .Get "link" }}</a>{{ end -}}
 {{- end -}}
 

@@ -68,6 +68,8 @@ Parameters: `src`, `type`, `title`, `caption`, `attr`, `alt`, `link`, `class`, `
 - `title` alone does not open a margin note; in a `normal` figure it is printed above the image.
 - `class` works on `normal` only.
 - `alt` defaults to `Image`. Write a real one.
+- Images load lazily. One in a closed `details` is downloaded when it is opened. Put the file in the page
+  folder when you can: then its size is known and the text does not shift.
 - `label` is the `id` of the toggle. Set it only if you need a fixed one, and keep it unique.
 
 ```text
