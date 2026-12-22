@@ -5,7 +5,7 @@
 
 @charset "UTF-8";
 
-@import "fonts/variables";
+@use "fonts/variables" as *;
 
 /* Tufte CSS styles */
 html {

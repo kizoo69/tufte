@@ -1,13 +1,8 @@
 /* Import ET Book font faces */
-@import "ETBook";
+@use "ETBook";
 
-/* Just empty variables to be overridden */
-$serif-fonts-options: "";
-$sans-fonts-options: "";
-$mono-fonts-options: "";
-
-/* Override $*_fonts-options variables if needed */
-@import "options";
+/* A site can replace options.scss with its own. It must define all three $*-fonts-options variables. */
+@use "options" as *;
 
 $serif-fonts: $serif-fonts-options, et-book, Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, "Noto Serif KR", "Noto Serif JP", "Noto Serif SC", "Noto Serif TC", serif !default;
 $sans-fonts: $sans-fonts-options, Lato, "Gill Sans", "Gill Sans MT", Calibri, "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", sans-serif !default;

@@ -1,25 +1,26 @@
 // Tufte
-@import "tufte";
+@use "tufte";
 
 // Additional styles for Hugo
-@import "general";
+@use "general";
+@use "i18n";
 
 /// Pages
-@import "pages/footer";
+@use "pages/footer";
 
 /// Components
-@import "components/code-highlight";
-@import "components/navigation";
-@import "components/brand";
-@import "components/meta";
-@import "components/listings";
-@import "components/back-to-top";
-@import "components/search";
-@import "components/tabs";
+@use "components/code-highlight";
+@use "components/navigation";
+@use "components/brand";
+@use "components/meta";
+@use "components/listings";
+@use "components/back-to-top";
+@use "components/search";
+@use "components/tabs";
 
 // Look at this https://gohugo.io/hugo-pipes/resource-from-template/#readout
 {{ if and (isset .Site.Params "codeblocksdark") .Site.Params.codeBlocksDark  }}
-@import "syntax/highlight-dark.scss"
+@use "syntax/highlight-dark";
 {{ else }}
-@import "syntax/highlight-light.scss"
+@use "syntax/highlight-light";
 {{ end }}

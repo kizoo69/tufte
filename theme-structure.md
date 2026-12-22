@@ -11,7 +11,7 @@ themes/tufte/
 │   │   └── search.js                        # 검색 기능
 │   ├── lib/mermaid/mermaid.min.js           # Mermaid 다이어그램 라이브러리
 │   └── scss/
-│       ├── main.scss                         # SCSS 진입점 (import 모음)
+│       ├── main.scss                         # SCSS 진입점 (@use 모음)
 │       ├── general.scss                      # 전반적인 레이아웃/기본 스타일
 │       ├── tufte.scss                        # Tufte CSS 핵심 스타일 (sidenote, marginnote 등)
 │       ├── tufte-options.scss                # Tufte 커스텀 옵션
