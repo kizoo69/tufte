@@ -93,19 +93,30 @@ table:not(.lntable) {
   margin-top: 1.4em;
   font-size: 1.4rem;
   width: auto;
-  /* making booktabs style tables the unstyled default in case someone uses Markdown styling */
-  /* margin: 0 auto; */
-  /* border-spacing: 0px; */
+  border-collapse: collapse;
 }
 
 table:not(.lntable) tr th {
   border-bottom: 1px solid #111;
-  text-transform: uppercase;
+  text-align: left;
 }
 
 table:not(.lntable) tr th,
 table:not(.lntable) tr td {
-  padding-right: 0.5rem;
+  padding: .15em 1em .15em 0;
+  vertical-align: baseline;
+  word-break: keep-all;
+}
+
+@media (max-width: 760px) {
+  table:not(.lntable) tr th,
+  table:not(.lntable) tr td {
+    padding-right: .5em;
+  }
+}
+
+table:not(.lntable) tr > :last-child {
+  padding-right: 0;
 }
 
 table.lntable {

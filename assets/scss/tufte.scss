@@ -199,17 +199,6 @@ img {
     position: relative;
 }
 
-.table-caption {
-    float: right;
-    clear: right;
-    margin-right: -60%;
-    width: 50%;
-    margin-top: 0;
-    margin-bottom: 0;
-    font-size: 1rem;
-    line-height: 1.6;
-}
-
 /* Sidenote numbering via CSS counter (원본 tufte.css 방식) */
 .sidenote-number {
     counter-increment: sidenote-counter;
@@ -251,10 +240,7 @@ label.marginnote-ind {
 p,
 footer,
 table,
-div.table-wrapper,
-div.table-wrapper-small,
-div.supertable-wrapper>p,
-div.booktabs-wrapper {
+div.table-wrapper {
     width: 55%;
 }
 
@@ -461,22 +447,9 @@ label.margin-toggle:not(.sidenote-number) {
         padding: 0;
     }
 
-    .table-caption {
-        display: block;
-        float: right;
-        clear: both;
-        width: 98%;
-        margin-top: 1rem;
-        margin-bottom: 0.5rem;
-        margin-left: 1%;
-        margin-right: 1%;
-        position: relative;
-    }
-
     div.table-wrapper,
-    table,
-    table.booktabs {
-        width: 85%;
+    table {
+        width: 100%;
     }
 
     div.table-wrapper {
