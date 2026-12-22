@@ -12,7 +12,7 @@
 * @author Zeno Rocha <hi@zenorocha.com>
 */
 
-.highlight .lnt { color: #6272a4 } /* line number */
+.highlight .lnt, .highlight .ln { color: #6272a4 } /* line number */
 .highlight .hl { background-color: scale-color($ht-code-bgcolor, $lightness: 32%, $saturation: -40%) }
 .highlight  { background: $ht-code-bgcolor; color: #f8f8f2 }
 .highlight .c { color: #6272a4 } /* Comment */

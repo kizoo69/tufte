@@ -41,6 +41,16 @@ $ht-code-border-radius: .4em;
         }
     }
 
+    // linenos=inline: separate the number from the code and keep it out of copied text
+    & .ln {
+        display: inline-block;
+        min-width: 1.5em;
+        margin-right: 1em;
+        text-align: right;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
     &>.chroma>code {
         width: max-content;
         margin-top: .5em;
