@@ -58,6 +58,7 @@ themes/tufte/
 │   │   ├── footer.html                       # 푸터
 │   │   ├── header.html                       # 헤더 전체
 │   │   ├── header-includes.html              # <head> 내 추가 include
+│   │   ├── navigation.html                   # 메뉴·목차·맨 위로 (넓은 화면은 모서리, 좁은 화면은 하단 바)
 │   │   ├── math.html                         # MathJax/KaTeX 로드
 │   │   ├── search.html                       # 검색 UI partial
 │   │   └── social.html                       # 소셜 링크
@@ -106,7 +107,7 @@ themes/tufte/
 | tabs shortcode 스타일 | `assets/scss/components/tabs.scss` |
 | marginnote/sidenote | `layouts/shortcodes/marginnote.html`, `assets/scss/tufte.scss` |
 | 글 헤더(제목·날짜) | `layouts/partials/content.header.html` |
-| 헤더/네비게이션 | `layouts/partials/header.html`, `assets/scss/components/navigation.scss` |
+| 헤더/네비게이션 | `layouts/partials/navigation.html`, `assets/scss/components/navigation.scss` |
 | 홈페이지 | `layouts/index.html` |
 | 글 목록 | `layouts/_default/list.html`, `assets/scss/components/listings.scss` |
 | 다국어 문자열 | `i18n/ko.yaml` |

@@ -1,0 +1,160 @@
+  {{ $hasToc := false }}
+  {{ $isDateList := and (not .IsPage) (ne .Kind "taxonomy") .Data.Pages }}
+  {{ if .TableOfContents | findRE "<li>" }}
+    {{ $hasToc = true }}
+  {{ else if $isDateList }}
+    {{ $hasToc = true }}
+  {{ end }}
+
+  <!-- Wide screens: buttons sit in the corners. Narrow screens: one bar at the bottom. See navigation.scss. -->
+  <div class="floating-bar">
+    <button id="menu-toggle" class="floating-toggle" aria-label="Menu" aria-expanded="false"></button>
+    {{ if $hasToc }}
+    <button id="toc-toggle" class="floating-toggle" aria-label="Table of contents" aria-expanded="false"></button>
+    {{ end }}
+    <button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">^</button>
+  </div>
+
+  <nav id="menu-panel" class="floating-panel" aria-label="Site navigation">
+    <ul>
+      {{- range .Site.Menus.nav }}
+      <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+
+  {{ if $hasToc }}
+    <nav id="toc-panel" class="floating-panel" aria-label="Table of contents">
+      {{ if .TableOfContents | findRE "<li>" }}
+        {{ .TableOfContents }}
+      {{ else }}
+        <ul>
+          {{ range .Data.Pages.GroupByDate "2006" }}
+          {{ $year := .Key }}
+          <li>
+            <a href="#{{ $year }}">{{ $year }}</a>
+            <ul>
+              {{ range .Pages.GroupByDate "January" }}
+              <li><a href="#{{ $year }}-{{ .Key }}">{{ .Key }}</a></li>
+              {{ end }}
+            </ul>
+          </li>
+          {{ end }}
+        </ul>
+      {{ end }}
+    </nav>
+  {{ end }}
+
+    <script>
+      (function () {
+        function closePanel(panel) {
+          panel.classList.remove('open');
+          document.getElementById(panel.id.replace('-panel', '-toggle')).setAttribute('aria-expanded', 'false');
+        }
+        function setupPanel(toggleId, panelId) {
+          var btn = document.getElementById(toggleId);
+          var panel = document.getElementById(panelId);
+          if (!btn || !panel) return;
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            document.querySelectorAll('.floating-panel.open').forEach(function (other) {
+              if (other !== panel) closePanel(other);
+            });
+            var expanded = panel.classList.toggle('open');
+            btn.setAttribute('aria-expanded', expanded);
+          });
+          panel.addEventListener('click', function (e) {
+            if (e.target.tagName === 'A') closePanel(panel);
+          });
+        }
+        setupPanel('menu-toggle', 'menu-panel');
+        setupPanel('toc-toggle', 'toc-panel');
+        document.addEventListener('click', function (e) {
+          document.querySelectorAll('.floating-panel.open').forEach(function (panel) {
+            if (!panel.contains(e.target)) closePanel(panel);
+          });
+        });
+
+        // ESC key to close open panels
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            document.querySelectorAll('.floating-panel.open').forEach(closePanel);
+          }
+        });
+
+        var lastScrollY = window.scrollY;
+        var bar = document.querySelector('.floating-bar');
+        var backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          var currentScrollY = window.scrollY;
+          backToTop.classList.toggle('visible', currentScrollY > 300);
+          var hasOpenPanel = document.querySelector('.floating-panel.open');
+          if (hasOpenPanel) {
+            lastScrollY = currentScrollY;
+            return;
+          }
+          if (currentScrollY <= 20) {
+            bar.classList.remove('floating-hidden');
+          } else if (currentScrollY > lastScrollY && currentScrollY > 60) {
+            bar.classList.add('floating-hidden');
+          } else if (currentScrollY < lastScrollY) {
+            bar.classList.remove('floating-hidden');
+          }
+          lastScrollY = currentScrollY;
+        }, { passive: true });
+
+        // TOC Scrollspy
+        var tocPanel = document.getElementById('toc-panel');
+        if (tocPanel) {
+          var tocLinks = tocPanel.querySelectorAll('a[href^="#"]');
+          var headingMap = [];
+          tocLinks.forEach(function (link) {
+            var href = link.getAttribute('href');
+            if (href && href.length > 1) {
+              var rawId = href.slice(1);
+              var id = decodeURIComponent(rawId);
+              var el = document.getElementById(id) || document.getElementById(rawId);
+              if (el) {
+                headingMap.push({ el: el, link: link });
+              }
+            }
+          });
+
+          if (headingMap.length > 0) {
+            var currentActiveLink = null;
+            function updateActiveToc() {
+              var scrollY = window.scrollY;
+              var isBottom = (window.innerHeight + scrollY) >= (document.documentElement.scrollHeight - 60);
+              var activeIndex = -1;
+
+              if (isBottom) {
+                activeIndex = headingMap.length - 1;
+              } else {
+                for (var i = 0; i < headingMap.length; i++) {
+                  var top = headingMap[i].el.getBoundingClientRect().top;
+                  if (top <= 120) {
+                    activeIndex = i;
+                  } else {
+                    break;
+                  }
+                }
+              }
+
+              var newActiveLink = activeIndex >= 0 ? headingMap[activeIndex].link : null;
+              if (newActiveLink !== currentActiveLink) {
+                if (currentActiveLink) {
+                  currentActiveLink.classList.remove('active');
+                }
+                if (newActiveLink) {
+                  newActiveLink.classList.add('active');
+                }
+                currentActiveLink = newActiveLink;
+              }
+            }
+
+            window.addEventListener('scroll', updateActiveToc, { passive: true });
+            updateActiveToc();
+          }
+        }
+      })();
+    </script>

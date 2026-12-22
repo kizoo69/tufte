@@ -1,5 +1,10 @@
 @use "../fonts/variables" as *;
 
+/* The bar only groups the buttons on wide screens */
+.floating-bar {
+    display: contents;
+}
+
 /* Floating navigation: shared */
 .floating-toggle,
 .floating-panel {
@@ -38,7 +43,7 @@
         opacity: 1;
     }
 
-    &.floating-hidden {
+    .floating-hidden > & {
         transform: translateY(-200%);
         opacity: 0;
         pointer-events: none;
@@ -133,4 +138,98 @@
 #toc-panel {
     right: 0.5rem;
     right: env(safe-area-inset-right, 0.5rem);
+}
+
+/* Narrow screens: a thin bar within reach of the thumb. It hides while reading down. */
+@media (max-width: 760px) {
+    $bar-height: 44px;
+    $icon-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='1.85' width='13' height='1.3' rx='0.65'/%3E%3Cpath d='M8 14.2V6M4 9.7 8 5.7l4 4' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+    body {
+        /* keeps the end of the page clear of the bar */
+        padding-bottom: calc(#{$bar-height} + env(safe-area-inset-bottom, 0px));
+    }
+
+    .floating-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 100;
+        display: flex;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        background: #fffff8;
+        border-top: 1px solid #ddd;
+        transition: transform 0.25s ease;
+
+        &.floating-hidden:not(:has(:focus-visible)) {
+            transform: translateY(100%);
+        }
+
+        #menu-toggle,
+        #toc-toggle,
+        #back-to-top {
+            position: static;
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            height: $bar-height;
+            border: none;
+            border-radius: 0;
+            background: transparent;
+            color: #777;
+            font-size: 0;
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            pointer-events: auto;
+            -webkit-tap-highlight-color: transparent;
+
+            &::before {
+                content: "";
+                width: 18px;
+                height: 18px;
+                background-color: currentColor;
+            }
+
+            &[aria-expanded="true"] {
+                color: #111;
+            }
+
+            &:focus:not(:focus-visible) {
+                outline: none;
+            }
+
+            &:focus-visible {
+                outline-offset: -5px;
+            }
+        }
+
+        #back-to-top::before {
+            -webkit-mask: $icon-top no-repeat center / contain;
+            mask: $icon-top no-repeat center / contain;
+        }
+    }
+
+    .floating-panel#menu-panel,
+    .floating-panel#toc-panel {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: calc(#{$bar-height} + 1px + env(safe-area-inset-bottom, 0px));
+        width: auto;
+        max-width: none;
+        max-height: 60vh;
+        padding: 1rem 8%;
+        border-top: 1px solid #ddd;
+        border-radius: 0;
+        box-shadow: none;
+        overscroll-behavior: contain;
+
+        a {
+            padding: 0.5rem 0.35rem;
+        }
+    }
 }
