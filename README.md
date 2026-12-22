@@ -90,7 +90,7 @@ Switched from KaTeX to MathJax 3 because:
 
 ## Installation
 
-Requires Hugo Extended (for SCSS support).
+Requires Hugo and [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass) (for SCSS support).
 
 ```shell
 cd your-site/themes/
